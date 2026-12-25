@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071628">
+<title>Технологические карты «Зимняя сказка» — Гриль Парк «Дача»</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --ice: #bfe6ff;
+    --ice-dim: rgba(191, 230, 255, 0.55);
+    --gold: #ffd27d;
+    --gold-soft: rgba(255, 210, 125, 0.16);
+    --white: #f4f9ff;
+    --line: rgba(191, 230, 255, 0.2);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+    background: linear-gradient(165deg, #04101c 0%, #0a2238 45%, #124a6b 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 26px 18px 80px; }
+
+.doc-head { text-align: center; padding: 18px 0 8px; }
+
+.doc-brand {
+    font-size: 10px;
+    letter-spacing: 7px;
+    text-transform: uppercase;
+    color: rgba(255, 210, 125, 0.75);
+    margin-bottom: 14px;
+}
+
+.doc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: 1px;
+    color: var(--white);
+}
+
+.doc-sub {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ice-dim);
+    letter-spacing: 0.4px;
+}
+
+.doc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 18px 0 6px;
+}
+
+.btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border: 1px solid rgba(191, 230, 255, 0.35);
+    color: var(--ice);
+    background: rgba(255, 255, 255, 0.05);
+    transition: background 0.2s ease;
+}
+
+.btn:hover { background: rgba(191, 230, 255, 0.14); }
+.btn-gold { color: var(--gold); border-color: rgba(255, 210, 125, 0.45); background: var(--gold-soft); }
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 16px 0 26px;
+}
+
+.chip {
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    padding: 8px 14px;
+    border-radius: 30px;
+    border: 1px solid var(--line);
+    color: var(--ice);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.04);
+    transition: background 0.2s ease;
+}
+
+.chip:hover { background: rgba(191, 230, 255, 0.14); }
+
+.ttk {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px 22px 20px;
+    margin-bottom: 26px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ttk::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 210, 125, 0.6), transparent);
+}
+
+.ttk-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+}
+
+.ttk-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.ttk-cat {
+    font-size: 10px;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px solid rgba(255, 210, 125, 0.32);
+    border-radius: 30px;
+    padding: 4px 12px;
+    white-space: nowrap;
+}
+
+.ttk-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+.ttk-meta {
+    font-size: 13px;
+    color: var(--ice-dim);
+    margin-bottom: 18px;
+}
+
+.ttk-meta b { color: var(--ice); font-weight: 500; }
+
+.h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 18px 0 8px;
+}
+
+.ttk p, .ttk li { font-size: 13.5px; color: rgba(240, 248, 255, 0.85); }
+.ttk ol, .ttk ul { padding-left: 20px; }
+.ttk li { margin-bottom: 5px; }
+
+.table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); margin: 8px 0 4px; }
+
+table { border-collapse: collapse; width: 100%; min-width: 460px; }
+
+th, td {
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 12.5px;
+    border-bottom: 1px solid rgba(191, 230, 255, 0.12);
+}
+
+th {
+    background: rgba(191, 230, 255, 0.08);
+    color: var(--ice);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+.total-row td {
+    font-weight: 600;
+    color: var(--gold);
+    background: rgba(255, 210, 125, 0.07);
+}
+
+.org-list { list-style: none; padding-left: 0; }
+
+.org-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(191, 230, 255, 0.14);
+    font-size: 13px;
+}
+
+.org-list li:last-child { border-bottom: none; }
+.org-list .k { color: var(--ice); font-weight: 600; min-width: 110px; }
+
+.notes {
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: rgba(191, 230, 255, 0.5);
+    line-height: 1.5;
+}
+
+.sign {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ice-dim);
+}
+
+@media print {
+    body { background: #fff; color: #111; }
+    .wrap { max-width: none; padding: 0; }
+    .doc-actions, .chips { display: none; }
+    .doc-brand, .doc-sub, .doc-title, .ttk-name { color: #111; }
+    .ttk { background: #fff; border: 1px solid #999; page-break-inside: avoid; margin-bottom: 18px; }
+    .ttk-num, .h3, .total-row td { color: #7a5a00; }
+    .ttk p, .ttk li, .ttk-meta { color: #222; }
+    .ttk-meta b { color: #000; }
+    th { background: #eee; color: #000; }
+    td, th { border-color: #bbb; color: #111; }
+    .notes, .sign { color: #555; }
+    .org-list .k, .chip, .ttk-cat { color: #333; }
+    .ttk-cat { background: #f5e9cc; border-color: #ccb27a; }
+    .chip { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="doc-head">
+        <div class="doc-brand">Гриль Парк «Дача»</div>
+        <div class="doc-title">Технологические карты<br>зимнего меню «Зимняя сказка»</div>
+        <div class="doc-sub">Период действия: январь — февраль 2027 г. · ТТК № 001–005</div>
+        <div class="doc-actions">
+            <button class="btn btn-gold" onclick="window.print()">Распечатать / PDF</button>
+            <a class="btn" href="index.html">← К меню</a>
+        </div>
+    </div>
+
+    <div class="chips" id="chips"></div>
+    <div id="cards"></div>
+
+    <p class="notes">
+        Технико-технологические карты разработаны в соответствии с ГОСТ 31987-2012 «Услуги общественного питания.
+        Технологические документы на продукцию общественного питания. Общие требования к оформлению, построению и содержанию».
+        Требования безопасности — ТР ТС 021/2011 «О безопасности пищевой продукции», СанПиН 2.3/2.4.3590-20.
+        Пищевая ценность указана расчётная и подлежит уточнению по сборникам рецептур или лабораторным методом.
+    </p>
+</div>
+
+<script>
+(function () {
+    var ttks = [
+        {
+            n: '001',
+            cat: 'Горячее',
+            name: 'Щёки телёнка с еловым соусом',
+            out: '480 г',
+            ingredients: [
+                ['Щёки телёнка', 235, 220],
+                ['Картофель', 145, 110],
+                ['Пастернак', 38, 30],
+                ['Сливки 33%', 25, 25],
+                ['Масло сливочное 82,5%', 10, 10],
+                ['Клюква', 25, 20],
+                ['Соус еловый (бульон телячий, сливки 33%, лапки ели, мука, масло)', 60, 60],
+                ['Тимьян, соль, перец', 'по вкусу', 'по вкусу']
+            ],
+            process: [
+                'Щёки телёнка зачистить от плёнок, промыть, обсушить, посолить и поперчить.',
+                'Обжарить на растительном масле до карамельной корочки со всех сторон.',
+                'Залить телячьим бульоном, добавить тимьян и томить при 150–160 °C 5–6 часов до мягкости. Охладить в бульоне, нарезать порционно.',
+                'Картофель и пастернак очистить, нарезать, отварить в подсоленной воде до готовности, слить и подсушить.',
+                'Пробить картофель и пастернак с горячими сливками и сливочным маслом до однородного пюре, приправить.',
+                'Еловый соус: телячий бульон выварить со сливками и молодыми лапками ели 5–7 минут, процедить, ввести мучную пассеровку, проварить 3–5 минут, приправить.',
+                'На подогретую тарелку выложить пюре, сверху — щёки, полить соусом, добавить клюкву и тимьян.'
+            ],
+            serve: 'Подают в подогретой глубокой тарелке. Температура отпуска — не ниже +65 °C. Срок реализации — не более 2 часов с момента приготовления.',
+            org: [
+                ['Внешний вид', 'Щёки покрыты глянцевым соусом, пюре однородное, без комков; клюква и тимьян — аккуратно сверху'],
+                ['Цвет', 'Щёки от золотисто-коричневого до тёмно-коричневого; пюре кремовое; соус светло-коричневый'],
+                ['Вкус', 'Насыщенный мясной, с лёгкой кислинкой клюквы и тонкой хвойной нотой; умеренно солёный'],
+                ['Запах', 'Томлёного мяса, сливок, тимьяна и ели'],
+                ['Консистенция', 'Щёки мягкие, волокнистые; пюре пышное; соус бархатистый']
+            ],
+            food: { b: 41, z: 46, u: 31, kkal: 700 }
+        },
+        {
+            n: '002',
+            cat: 'Холодное',
+            name: 'Холодный ростбиф с брусникой',
+            out: '200 г',
+            ingredients: [
+                ['Говядина (толстый край, вырезка)', 155, 120],
+                ['Брусника', 30, 25],
+                ['Сахар', 5, 5],
+                ['Вода', 15, 15],
+                ['Хрен', 15, 15],
+                ['Руккола', 20, 20],
+                ['Горчичное зерно', 5, 5],
+                ['Соль, перец', 'по вкусу', 'по вкусу']
+            ],
+            process: [
+                'Говядину зачистить, посолить, поперчить, обвязать нитью.',
+                'Обжарить на сильном огне до корочки со всех сторон, затем запечь при 120–130 °C до температуры в центре 58–60 °C.',
+                'Охладить, снять нить, нарезать тонкими ломтиками поперёк волокон.',
+                'Брусничный соус: бруснику перетереть с сахаром и водой, уварить 5–7 минут до консистенции соуса, охладить.',
+                'Подать ростбиф на холодной тарелке с рукколой, брусничным соусом, хреном и горчичным зерном.'
+            ],
+            serve: 'Подают на охлаждённой тарелке при температуре +4…+6 °C. Срок реализации — не более 2 часов с момента нарезки.',
+            org: [
+                ['Внешний вид', 'Тонкие ломтики ростбифа с ровным срезом, руккола свежая, соус рядом, не залит'],
+                ['Цвет', 'Ростбиф на срезе розовый, с тонкой румяной корочкой; соус тёмно-красный'],
+                ['Вкус', 'Мягкий говяжий, с кисло-сладкой брусникой и остротой хрена'],
+                ['Запах', 'Мясной, с ароматом брусники и горчичных зёрен'],
+                ['Консистенция', 'Ростбиф нежный, сочный, легко жуётся; соус однородный']
+            ],
+            food: { b: 26, z: 12, u: 15, kkal: 270 }
+        },
+        {
+            n: '003',
+            cat: 'Пицца',
+            name: 'Пицца «Зимняя сказка»',
+            out: '400 г',
+            ingredients: [
+                ['Тесто для пиццы (мука, вода, дрожжи, соль, оливковое масло)', 180, 180],
+                ['Моцарелла', 70, 70],
+                ['Белые грибы', 55, 50],
+                ['Копчёная утка', 55, 50],
+                ['Груша', 45, 40],
+                ['Трюфельный мёд', 10, 10],
+                ['Розмарин', 2, 2],
+                ['Масло оливковое', 5, 5]
+            ],
+            process: [
+                'Тесто раскатать в круг толщиной 3–4 мм, смазать оливковым маслом.',
+                'Белые грибы отварить и обжарить, утку нарезать тонкими ломтиками, моцареллу — кружками.',
+                'Выложить начинку: моцарелла, грибы, утка. Запекать при 250–270 °C 7–10 минут до расплавления сыра и румяного борта.',
+                'Готовую пиццу вынуть, разложить дольки груши и розмарин, полить трюфельным мёдом.'
+            ],
+            serve: 'Подают целиком или нарезанной на 6–8 сегментов на деревянной доске. Температура отпуска — не ниже +65 °C. Срок реализации — не более 2 часов.',
+            org: [
+                ['Внешний вид', 'Круглая пицца с румяным бортом, сыр расплавлен, начинка распределена равномерно'],
+                ['Цвет', 'Борт золотистый, сыр кремово-белый, груша и мёд — светлые акценты'],
+                ['Вкус', 'Сливочный сыр, грибная глубина, лёгкая сладость груши и трюфельного мёда'],
+                ['Запах', 'Запечённого теста, грибов, копчёной утки, розмарина'],
+                ['Консистенция', 'Тесто мягкое с хрустящим бортом, начинка сочная, сыр тянущийся']
+            ],
+            food: { b: 44, z: 43, u: 100, kkal: 960 }
+        },
+        {
+            n: '004',
+            cat: 'Мангал',
+            name: 'Оленина на углях',
+            out: '400 г',
+            ingredients: [
+                ['Оленина (мякоть)', 200, 180],
+                ['Лук репчатый', 50, 40],
+                ['Картофель', 185, 150],
+                ['Брусника', 30, 25],
+                ['Сахар', 5, 5],
+                ['Можжевельник', 1, 1],
+                ['Зелень', 12, 10],
+                ['Соль, перец, растительное масло', 'по вкусу', 'по вкусу']
+            ],
+            process: [
+                'Оленину зачистить, нарезать порционными кусками, слегка отбить.',
+                'Замариновать с луком, солью, перцем и растительным маслом на 2–4 часа.',
+                'Картофель отварить в мундире, разрезать, обжарить на решётке над углями до корочки с дымком.',
+                'Лук нарезать толстыми кольцами и запечь на мангале.',
+                'Оленину жарить над углями 3–4 минуты с каждой стороны, не пересушивая.',
+                'Соус: бруснику проварить с можжевельником и сахаром 5–7 минут, процедить.',
+                'Подать оленину с картофелем и печёным луком, полить соусом, украсить зеленью.'
+            ],
+            serve: 'Подают на подогретой тарелке. Температура отпуска — не ниже +65 °C. Срок реализации — не более 2 часов.',
+            org: [
+                ['Внешний вид', 'Оленина с корочками решётки, картофель румяный, лук печёный, соус глянцевый'],
+                ['Цвет', 'Мясо тёмно-коричневое, на срезе — розовое; соус тёмно-красный'],
+                ['Вкус', 'Насыщенный, немного дичий, с кисло-сладкой брусникой и сосновым ароматом можжевельника'],
+                ['Запах', 'Углей, жареного мяса, печёного лука и можжевельника'],
+                ['Консистенция', 'Мясо мягкое, сочное; картофель хрустящий снаружи, мягкий внутри']
+            ],
+            food: { b: 41, z: 8, u: 33, kkal: 390 }
+        },
+        {
+            n: '005',
+            cat: 'Холодная закуска',
+            name: 'Строганина из северного сига',
+            out: '170 г',
+            ingredients: [
+                ['Сиг северный (филе с кожей)', 140, 100],
+                ['Брусника', 35, 30],
+                ['Сахар', 5, 5],
+                ['Соль с можжевельником', 2, 2],
+                ['Лимон', 25, 20],
+                ['Красный лук', 20, 15]
+            ],
+            process: [
+                'Филе сига зачистить, промыть, обсушить и заморозить при −18 °C не менее 24 часов.',
+                'Перед нарезкой дать подморозиться до −2…−4 °C, затем нарезать тонкими стружками (строганиной).',
+                'Брусничный соус: бруснику проварить с сахаром 5–7 минут, охладить, протереть.',
+                'Соль смешать с толчёным можжевельником.',
+                'Подать строганину на охлаждённой тарелке с брусничным соусом, солью с можжевельником, лимоном и красным луком.'
+            ],
+            serve: 'Подают немедленно после нарезки на охлаждённой тарелке при температуре +4…+6 °C. Срок реализации — не более 1 часа.',
+            org: [
+                ['Внешний вид', 'Тонкие полупрозрачные стружки рыбы, свёрнутые горкой; соус и лимон рядом'],
+                ['Цвет', 'Рыба от бледно-розового до янтарного; соус тёмно-красный'],
+                ['Вкус', 'Чистый рыбный, с кисло-сладкой брусникой, цитрусом и хвойной солью'],
+                ['Запах', 'Свежей рыбы, брусники и можжевельника'],
+                ['Консистенция', 'Рыба плотная, тающая; соус однородный']
+            ],
+            food: { b: 21, z: 6, u: 12, kkal: 180 }
+        }
+    ];
+
+    var chips = document.getElementById('chips');
+    var cards = document.getElementById('cards');
+
+    ttks.forEach(function (t) {
+        var a = document.createElement('a');
+        a.className = 'chip';
+        a.href = '#ttk-' + t.n;
+        a.textContent = '№ ' + t.n + ' · ' + t.name;
+        chips.appendChild(a);
+
+        var rows = '';
+        t.ingredients.forEach(function (ing, i) {
+            var net10 = (typeof ing[2] === 'number') ? (ing[2] * 10) + ' г' : ing[2];
+            var brutto = (typeof ing[1] === 'number') ? ing[1] + ' г' : ing[1];
+            var netto = (typeof ing[2] === 'number') ? ing[2] + ' г' : ing[2];
+            rows += '<tr>' +
+                '<td>' + (i + 1) + '</td>' +
+                '<td>' + ing[0] + '</td>' +
+                '<td class="num">' + brutto + '</td>' +
+                '<td class="num">' + netto + '</td>' +
+                '<td class="num">' + net10 + '</td>' +
+            '</tr>';
+        });
+
+        var proc = t.process.map(function (p) { return '<li>' + p + '</li>'; }).join('');
+        var org = t.org.map(function (o) {
+            return '<li><span class="k">' + o[0] + '</span><span>' + o[1] + '</span></li>';
+        }).join('');
+
+        var el = document.createElement('section');
+        el.className = 'ttk';
+        el.id = 'ttk-' + t.n;
+        el.innerHTML =
+            '<div class="ttk-top">' +
+                '<div class="ttk-num">ТТК № ' + t.n + '</div>' +
+                '<div class="ttk-cat">' + t.cat + '</div>' +
+            '</div>' +
+            '<div class="ttk-name">' + t.name + '</div>' +
+            '<div class="ttk-meta">Область применения: <b>Гриль Парк «Дача»</b> · Выход: <b>' + t.out + '</b> · Период: <b>январь — февраль 2027 г.</b></div>' +
+            '<div class="h3">1. Требования к сырью</div>' +
+            '<p>Сырьё и полуфабрикаты соответствуют требованиям ТР ТС 021/2011 «О безопасности пищевой продукции», имеют сопроводительные документы, подтверждающие качество и безопасность, и остаточный срок годности на момент приготовления.</p>' +
+            '<div class="h3">2. Рецептура</div>' +
+            '<div class="table-wrap"><table>' +
+                '<thead><tr><th>№</th><th>Наименование сырья</th><th class="num">Брутто, 1 порц.</th><th class="num">Нетто, 1 порц.</th><th class="num">Нетто, 10 порц.</th></tr></thead>' +
+                '<tbody>' + rows +
+                '<tr class="total-row"><td></td><td>Выход готового блюда</td><td class="num">—</td><td class="num">' + t.out + '</td><td class="num">' + (parseFloat(t.out) * 10) + ' г</td></tr>' +
+                '</tbody></table></div>' +
+            '<div class="h3">3. Технологический процесс</div>' +
+            '<ol>' + proc + '</ol>' +
+            '<div class="h3">4. Требования к оформлению и реализации</div>' +
+            '<p>' + t.serve + '</p>' +
+            '<div class="h3">5. Органолептические показатели</div>' +
+            '<ul class="org-list">' + org + '</ul>' +
+            '<div class="h3">6. Пищевая ценность на 1 порцию</div>' +
+            '<div class="table-wrap"><table>' +
+                '<thead><tr><th>Белки, г</th><th>Жиры, г</th><th>Углеводы, г</th><th>Энергетическая ценность, ккал</th></tr></thead>' +
+                '<tbody><tr><td>' + t.food.b + '</td><td>' + t.food.z + '</td><td>' + t.food.u + '</td><td>' + t.food.kkal + '</td></tr></tbody>' +
+            '</table></div>' +
+            '<div class="h3">7. Показатели безопасности</div>' +
+            '<p>Микробиологические показатели — в соответствии с ТР ТС 021/2011 и СанПиН 2.3/2.4.3590-20. Токсичные элементы и радионуклиды контролируются по сопроводительным документам на сырьё.</p>' +
+            '<div class="sign">' +
+                '<span>Шеф-повар: ______________________</span>' +
+                '<span>Дата введения: 01.01.2027</span>' +
+            '</div>';
+        cards.appendChild(el);
+    });
+})();
+</script>
+</body>
+</html>
