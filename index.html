@@ -2,65 +2,88 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Дачные Истории — Гриль Парк Дача</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#071628">
+<title>Зимняя сказка — Гриль Парк «Дача». Меню января–февраля</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Caveat:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --night: #06121f;
+    --deep: #0b2540;
+    --ice: #bfe6ff;
+    --ice-dim: rgba(191, 230, 255, 0.55);
+    --gold: #ffd27d;
+    --gold-soft: rgba(255, 210, 125, 0.16);
+    --berry: #e0556a;
+    --white: #f4f9ff;
 }
+
+html, body { min-height: 100%; }
 
 body {
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
     min-height: 100vh;
     font-family: 'Inter', sans-serif;
-    color: #fff;
+    color: var(--white);
+    background: linear-gradient(165deg, #04101c 0%, #0a2238 45%, #124a6b 100%);
+    background-attachment: fixed;
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* Animated background particles */
-.bg-animation {
+/* Морозная дымка по краям */
+body::after {
+    content: '';
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     pointer-events: none;
     z-index: 0;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(191, 230, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 0%, rgba(255, 210, 125, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 110%, rgba(18, 74, 107, 0.55), transparent 60%);
+}
+
+/* ---------- Снегопад ---------- */
+.snow {
+    position: fixed;
+    inset: 0;
     overflow: hidden;
-}
-
-.particle {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background: rgba(255, 200, 100, 0.3);
-    border-radius: 50%;
-    animation: float 15s infinite;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
-}
-
-.container {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 20px;
-    position: relative;
+    pointer-events: none;
     z-index: 1;
 }
 
-/* Header */
+.snowflake {
+    position: absolute;
+    top: -10vh;
+    color: rgba(226, 243, 255, 0.85);
+    text-shadow: 0 0 6px rgba(191, 230, 255, 0.7);
+    animation: snowfall linear infinite;
+    will-change: transform;
+    user-select: none;
+}
+
+@keyframes snowfall {
+    0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+    8%   { opacity: var(--op, 0.8); }
+    92%  { opacity: var(--op, 0.8); }
+    100% { transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(360deg); opacity: 0; }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 24px 20px 90px;
+}
+
+/* ---------- Шапка ---------- */
 .header {
     text-align: center;
-    padding: 30px 0;
+    padding: 26px 0 10px;
     position: relative;
 }
 
@@ -68,128 +91,230 @@ body {
     font-size: 10px;
     letter-spacing: 8px;
     text-transform: uppercase;
-    color: rgba(255, 200, 100, 0.7);
-    margin-bottom: 15px;
+    color: rgba(255, 210, 125, 0.75);
+    margin-bottom: 18px;
     font-weight: 500;
+}
+
+.flake-top {
+    font-size: 22px;
+    color: var(--ice);
+    opacity: 0.8;
+    letter-spacing: 14px;
+    margin-bottom: 6px;
+    text-shadow: 0 0 18px rgba(191, 230, 255, 0.6);
 }
 
 .title {
     font-family: 'Playfair Display', serif;
     font-size: 42px;
     font-weight: 900;
-    color: #fff;
-    line-height: 1.0;
-    margin-bottom: 8px;
-    letter-spacing: 3px;
+    line-height: 1.02;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    text-shadow: 0 2px 20px rgba(255, 200, 100, 0.3);
+    background: linear-gradient(180deg, #ffffff 0%, #d7efff 45%, #9fd0ee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 24px rgba(160, 215, 255, 0.35));
+    margin-bottom: 10px;
 }
 
 .title-accent {
     font-family: 'Caveat', cursive;
     font-size: 28px;
-    color: rgba(255, 200, 100, 0.9);
-    margin-bottom: 20px;
-    line-height: 1.2;
+    color: var(--gold);
+    line-height: 1.15;
+    margin-bottom: 18px;
 }
 
-/* Capsule */
 .capsule {
     display: inline-block;
-    background: linear-gradient(135deg, #e94560, #ff6b6b);
-    color: #fff;
-    padding: 12px 36px;
+    background: linear-gradient(135deg, #1f6f92, #2f9bc4);
+    color: #f0fbff;
+    padding: 11px 30px;
     border-radius: 50px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 3px;
     text-transform: uppercase;
-    box-shadow: 0 4px 20px rgba(233, 69, 96, 0.4);
-    animation: pulse 2s infinite;
+    box-shadow: 0 6px 24px rgba(47, 155, 196, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    animation: breathe 3.2s ease-in-out infinite;
 }
 
-@keyframes pulse {
+@keyframes breathe {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
+    50% { transform: scale(1.04); }
 }
 
-/* Glass card */
-.glass-card {
-    background: rgba(255, 255, 255, 0.05);
+/* ---------- Разделитель ---------- */
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 22px 0 18px;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, rgba(191, 230, 255, 0.55), transparent);
+}
+
+.divider span {
+    margin: 0 14px;
+    font-size: 16px;
+    color: var(--ice);
+    text-shadow: 0 0 12px rgba(191, 230, 255, 0.7);
+}
+
+/* ---------- Подсказка ---------- */
+.hint {
+    font-family: 'Caveat', cursive;
+    font-size: 19px;
+    color: var(--ice-dim);
+    text-align: center;
+    margin: 2px 0 16px;
+}
+
+/* ---------- Карточка блюда ---------- */
+.dish-card {
+    background: rgba(255, 255, 255, 0.055);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-radius: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 24px;
-    margin-bottom: 16px;
+    border: 1px solid rgba(191, 230, 255, 0.16);
+    padding: 22px 22px 18px;
+    margin-bottom: 14px;
     position: relative;
     overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.22);
 }
 
-.glass-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-.glass-card::before {
+.dish-card::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    top: 0; left: 0; right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 200, 100, 0.5), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 210, 125, 0.65), transparent);
 }
 
-/* Dish number */
-.dish-number {
+.dish-card::after {
+    content: '';
     position: absolute;
-    top: 16px;
-    right: 20px;
+    top: -40%; right: -30%;
+    width: 70%; height: 90%;
+    background: radial-gradient(circle, rgba(191, 230, 255, 0.12), transparent 70%);
+    pointer-events: none;
+}
+
+.dish-card:hover,
+.dish-card:active {
+    transform: translateY(-3px);
+    border-color: rgba(191, 230, 255, 0.38);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+}
+
+.dish-card:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.dish-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.dish-cat {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px solid rgba(255, 210, 125, 0.32);
+    border-radius: 30px;
+    padding: 5px 13px;
+}
+
+.dish-number {
+    margin-left: auto;
     font-family: 'Playfair Display', serif;
-    font-size: 48px;
+    font-size: 40px;
     font-weight: 900;
-    color: rgba(255, 200, 100, 0.1);
-    line-height: 1;
+    line-height: 0.8;
+    color: rgba(191, 230, 255, 0.14);
+    letter-spacing: 1px;
 }
 
 .dish-name {
     font-family: 'Playfair Display', serif;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 700;
-    color: #fff;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    color: var(--white);
+    line-height: 1.22;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
 }
 
 .dish-desc {
-    font-family: 'Caveat', cursive;
-    font-size: 18px;
-    color: rgba(255, 255, 255, 0.7);
-    line-height: 1.4;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(240, 248, 255, 0.72);
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+}
+
+.dish-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    position: relative;
+    z-index: 1;
 }
 
 .dish-price {
-    font-family: 'Inter', sans-serif;
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
-    color: #ffc864;
-    margin-top: 12px;
-    display: inline-block;
-    background: rgba(255, 200, 100, 0.1);
+    color: var(--gold);
+    background: rgba(255, 210, 125, 0.12);
     padding: 4px 16px;
     border-radius: 20px;
+    letter-spacing: 0.5px;
 }
 
-/* Price section */
+.dish-open {
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: var(--ice-dim);
+    transition: color 0.25s ease;
+}
+
+.dish-card:hover .dish-open,
+.dish-card:active .dish-open { color: var(--ice); }
+
+/* ---------- Блок цены ---------- */
 .price-section {
-    background: linear-gradient(135deg, rgba(233, 69, 96, 0.2), rgba(255, 107, 107, 0.2));
+    background: linear-gradient(135deg, rgba(47, 155, 196, 0.28), rgba(18, 74, 107, 0.34));
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-radius: 24px;
-    border: 1px solid rgba(255, 200, 100, 0.2);
-    padding: 30px 24px;
-    margin: 24px 0;
+    border: 1px solid rgba(191, 230, 255, 0.24);
+    padding: 28px 22px;
+    margin: 22px 0 6px;
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -198,12 +323,11 @@ body {
 .price-section::before {
     content: '';
     position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255, 200, 100, 0.1) 0%, transparent 70%);
-    animation: rotate 10s linear infinite;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255, 210, 125, 0.12) 0%, transparent 62%);
+    animation: rotate 14s linear infinite;
+    pointer-events: none;
 }
 
 @keyframes rotate {
@@ -213,66 +337,41 @@ body {
 
 .price-main {
     font-family: 'Playfair Display', serif;
-    font-size: 56px;
+    font-size: 54px;
     font-weight: 900;
-    color: #ffc864;
+    color: var(--gold);
     letter-spacing: 4px;
     line-height: 1;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     position: relative;
     z-index: 1;
-    text-shadow: 0 0 30px rgba(255, 200, 100, 0.5);
+    text-shadow: 0 0 30px rgba(255, 210, 125, 0.45);
 }
 
 .price-row {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    color: rgba(240, 248, 255, 0.82);
     font-weight: 500;
-    letter-spacing: 1px;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
     margin-bottom: 8px;
     position: relative;
     z-index: 1;
 }
 
-.price-row:last-child {
-    margin-bottom: 0;
-}
+.price-row:last-child { margin-bottom: 0; }
 
-/* Divider */
-.divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 20px 0;
-    position: relative;
-}
-
-.divider::before,
-.divider::after {
-    content: '';
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 200, 100, 0.5), transparent);
-    flex: 1;
-}
-
-.divider span {
-    margin: 0 15px;
-    font-size: 20px;
-    color: rgba(255, 200, 100, 0.7);
-}
-
-/* Footer */
+/* ---------- Подвал ---------- */
 .footer {
     text-align: center;
-    padding: 20px 0 40px;
+    padding: 22px 0 10px;
 }
 
 .footer-note {
     font-family: 'Caveat', cursive;
     font-size: 18px;
-    color: rgba(255, 255, 255, 0.5);
-    margin-bottom: 10px;
+    color: rgba(240, 248, 255, 0.55);
+    margin-bottom: 8px;
 }
 
 .footer-brand {
@@ -280,101 +379,201 @@ body {
     font-size: 20px;
     font-weight: 700;
     font-style: italic;
-    color: rgba(255, 200, 100, 0.8);
+    color: rgba(255, 210, 125, 0.85);
     letter-spacing: 2px;
 }
 
-/* Scroll indicator */
-.scroll-indicator {
+/* ---------- Модальное окно «Состав» ---------- */
+.modal-overlay {
     position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 40px;
-    height: 40px;
-    border: 2px solid rgba(255, 200, 100, 0.3);
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    background: rgba(3, 10, 18, 0.68);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #0f3350 0%, #0a2138 100%);
+    border: 1px solid rgba(191, 230, 255, 0.28);
+    border-bottom: none;
+    border-radius: 28px 28px 0 0;
+    padding: 12px 24px 30px;
+    transform: translateY(40px);
+    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.25, 1);
+    box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.modal-overlay.open .modal { transform: translateY(0); }
+
+.modal-grip {
+    width: 44px;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(191, 230, 255, 0.35);
+    margin: 2px auto 18px;
+}
+
+.modal-cat {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px solid rgba(255, 210, 125, 0.32);
+    border-radius: 30px;
+    padding: 5px 13px;
+    margin-bottom: 12px;
+}
+
+.modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--white);
+    margin-bottom: 10px;
+    padding-right: 40px;
+}
+
+.modal-desc {
+    font-size: 14.5px;
+    font-weight: 300;
+    color: rgba(240, 248, 255, 0.74);
+    line-height: 1.55;
+    margin-bottom: 20px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
+    border: 1px solid rgba(191, 230, 255, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ice);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    animation: bounce 2s infinite;
-    z-index: 10;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
-@keyframes bounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(-10px); }
+.modal-close:hover { background: rgba(191, 230, 255, 0.16); color: #fff; }
+
+.comp-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
 }
 
-.scroll-indicator::after {
-    content: '↓';
-    color: rgba(255, 200, 100, 0.7);
-    font-size: 16px;
+.comp-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 210, 125, 0.45), transparent);
+}
+
+.comp-list {
+    list-style: none;
+    margin-bottom: 18px;
+}
+
+.comp-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(191, 230, 255, 0.16);
+    font-size: 14.5px;
+    color: rgba(240, 248, 255, 0.9);
+}
+
+.comp-list li:last-child { border-bottom: none; }
+
+.comp-list .comp-weight {
+    color: var(--ice-dim);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.modal-note {
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: var(--ice-dim);
+    text-align: center;
+    margin-top: 4px;
+}
+
+.modal-price {
+    display: inline-block;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(255, 210, 125, 0.12);
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+body.modal-open { overflow: hidden; }
+
+@media (min-width: 520px) {
+    .modal-overlay { align-items: center; padding: 24px; }
+    .modal { border-radius: 28px; border-bottom: 1px solid rgba(191, 230, 255, 0.28); }
 }
 </style>
 </head>
 <body>
-<div class="bg-animation">
-    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
-    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
-    <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
-    <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
-    <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
-    <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
-    <div class="particle" style="left: 70%; animation-delay: 2s;"></div>
-    <div class="particle" style="left: 80%; animation-delay: 4s;"></div>
-    <div class="particle" style="left: 90%; animation-delay: 1s;"></div>
-</div>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
 
 <div class="container">
     <div class="header">
         <div class="brand">Г Р И Л Ь   П А Р К   « Д А Ч А »</div>
-        <div class="title">Дачные Истории</div>
-        <div class="title-accent">вкус, который не ждёт</div>
-        <div class="capsule">Акция дня</div>
+        <div class="flake-top">❄ ✦ ❄</div>
+        <div class="title">Зимняя<br>сказка</div>
+        <div class="title-accent">меню января — февраля</div>
+        <div class="capsule">Зимнее предложение</div>
     </div>
 
-    <div class="divider">
-        <span>✦</span>
-    </div>
+    <div class="divider"><span>✦</span></div>
+    <div class="hint">Нажмите на блюдо — покажем состав</div>
 
-    <!-- Dish 1 -->
-    <div class="glass-card">
-        <div class="dish-number">01</div>
-        <div class="dish-name">Мешочек из Дачи</div>
-        <div class="dish-desc">Свиная вырезка с сыром камамбер, черносливом и вишней, запечённая в мешочке. Подаётся на миксе салатов с помидорами черри.</div>
-        <div class="dish-price">350 ₽</div>
-    </div>
+    <div id="menu"></div>
 
-    <!-- Dish 2 -->
-    <div class="glass-card">
-        <div class="dish-number">02</div>
-        <div class="dish-name">Рулетик с черносливом</div>
-        <div class="dish-desc">Свиная вырезка с камамбером, черносливом и шпинатом. Тонкая нарезка, подаётся с хреном.</div>
-        <div class="dish-price">350 ₽</div>
-    </div>
+    <div class="divider"><span>✦</span></div>
 
-    <!-- Dish 3 -->
-    <div class="glass-card">
-        <div class="dish-number">03</div>
-        <div class="dish-name">Язык на углях</div>
-        <div class="dish-desc">Свиной язык, приготовленный на мангале. С печёными цукини и баклажаном.</div>
-        <div class="dish-price">350 ₽</div>
-    </div>
-
-    <!-- Dish 4 -->
-    <div class="glass-card">
-        <div class="dish-number">04</div>
-        <div class="dish-name">Язык по-деревенски</div>
-        <div class="dish-desc">Свиной язык, картофель, синий лук, солёный огурец, шампиньоны. С майонезом.</div>
-        <div class="dish-price">350 ₽</div>
-    </div>
-
-    <div class="divider">
-        <span>✦</span>
-    </div>
-
-    <!-- Price Section -->
     <div class="price-section">
         <div class="price-main">350 ₽</div>
         <div class="price-row">До 17:00 по будням</div>
@@ -382,9 +581,7 @@ body {
         <div class="price-row">Суббота и воскресенье — 400 ₽ весь день</div>
     </div>
 
-    <div class="divider">
-        <span>✦</span>
-    </div>
+    <div class="divider"><span>✦</span></div>
 
     <div class="footer">
         <div class="footer-note">Количество блюд ограничено</div>
@@ -392,6 +589,172 @@ body {
     </div>
 </div>
 
-<div class="scroll-indicator"></div>
+<!-- Модальное окно состава -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modal">
+        <div class="modal-grip"></div>
+        <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+        <div class="modal-cat" id="modalCat"></div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-price" id="modalPrice"></div>
+        <div class="comp-title">Состав</div>
+        <ul class="comp-list" id="modalComp"></ul>
+        <div class="modal-note">Состав и подача могут меняться — уточняйте у официанта</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var dishes = [
+        {
+            cat: 'Горячее',
+            name: 'Щёки телёнка с еловым соусом',
+            desc: 'Томлёные шесть часов щёки телёнка, пюре из картофеля и пастернака, еловый соус, клюква и тимьян.',
+            price: '350 ₽',
+            composition: [
+                ['Щёки телёнка', '220 г'],
+                ['Пюре из картофеля и пастернака', '150 г'],
+                ['Еловый соус', '60 мл'],
+                ['Клюква', '20 г'],
+                ['Тимьян, соль, перец', 'по вкусу']
+            ]
+        },
+        {
+            cat: 'Холодное',
+            name: 'Холодный ростбиф с брусникой',
+            desc: 'Ростбиф из мраморной говядины, брусничный соус, хрен, руккола и горчичное зерно.',
+            price: '350 ₽',
+            composition: [
+                ['Ростбиф из говядины', '120 г'],
+                ['Брусничный соус', '40 г'],
+                ['Хрен', '15 г'],
+                ['Руккола', '20 г'],
+                ['Горчичное зерно', '5 г']
+            ]
+        },
+        {
+            cat: 'Пицца',
+            name: 'Пицца «Зимняя сказка»',
+            desc: 'Белые грибы, копчёная утка, моцарелла, груша и трюфельный мёд на тонком тесте.',
+            price: '350 ₽',
+            composition: [
+                ['Тонкое тесто', '180 г'],
+                ['Моцарелла', '70 г'],
+                ['Белые грибы', '50 г'],
+                ['Копчёная утка', '50 г'],
+                ['Груша', '40 г'],
+                ['Трюфельный мёд', '10 г'],
+                ['Розмарин', '2 г']
+            ]
+        },
+        {
+            cat: 'Мангал',
+            name: 'Оленина на углях',
+            desc: 'Стейк из оленины на углях, бруснично-можжевеловый соус, печёный лук и картофель с дымком.',
+            price: '350 ₽',
+            composition: [
+                ['Оленина', '180 г'],
+                ['Бруснично-можжевеловый соус', '50 г'],
+                ['Печёный лук', '40 г'],
+                ['Картофель с дымком', '150 г'],
+                ['Зелень', '10 г']
+            ]
+        },
+        {
+            cat: 'Холодная закуска',
+            name: 'Строганина из северного сига',
+            desc: 'Тонко нарезанный северный сиг, брусничный соус, соль с можжевельником, лимон и красный лук.',
+            price: '350 ₽',
+            composition: [
+                ['Строганина из сига', '100 г'],
+                ['Брусничный соус', '30 г'],
+                ['Соль с можжевельником', '2 г'],
+                ['Лимон', '20 г'],
+                ['Красный лук', '15 г']
+            ]
+        }
+    ];
+
+    // ----- Снегопад -----
+    var snow = document.getElementById('snow');
+    var flakes = ['❄', '✦', '❅', '❆', '•'];
+    for (var i = 0; i < 42; i++) {
+        var s = document.createElement('span');
+        s.className = 'snowflake';
+        s.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        s.style.left = (Math.random() * 100) + '%';
+        s.style.fontSize = (8 + Math.random() * 16) + 'px';
+        s.style.animationDuration = (9 + Math.random() * 14) + 's';
+        s.style.animationDelay = (-Math.random() * 20) + 's';
+        s.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
+        s.style.setProperty('--op', (0.35 + Math.random() * 0.55).toFixed(2));
+        snow.appendChild(s);
+    }
+
+    // ----- Карточки меню -----
+    var menu = document.getElementById('menu');
+    dishes.forEach(function (d, idx) {
+        var card = document.createElement('div');
+        card.className = 'dish-card';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', d.cat + ': ' + d.name + '. Открыть состав');
+        card.dataset.index = idx;
+        card.innerHTML =
+            '<div class="dish-top">' +
+                '<span class="dish-cat">' + d.cat + '</span>' +
+                '<span class="dish-number">' + ('0' + (idx + 1)).slice(-2) + '</span>' +
+            '</div>' +
+            '<div class="dish-name">' + d.name + '</div>' +
+            '<div class="dish-desc">' + d.desc + '</div>' +
+            '<div class="dish-foot">' +
+                '<span class="dish-price">' + d.price + '</span>' +
+                '<span class="dish-open">Состав ›</span>' +
+            '</div>';
+        card.addEventListener('click', function () { openModal(idx); });
+        card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(idx); }
+        });
+        menu.appendChild(card);
+    });
+
+    // ----- Модальное окно -----
+    var overlay = document.getElementById('modalOverlay');
+    var closeBtn = document.getElementById('modalClose');
+
+    function openModal(idx) {
+        var d = dishes[idx];
+        document.getElementById('modalCat').textContent = d.cat;
+        document.getElementById('modalTitle').textContent = d.name;
+        document.getElementById('modalDesc').textContent = d.desc;
+        document.getElementById('modalPrice').textContent = d.price;
+        var comp = document.getElementById('modalComp');
+        comp.innerHTML = '';
+        d.composition.forEach(function (item) {
+            var li = document.createElement('li');
+            li.innerHTML = '<span>' + item[0] + '</span><span class="comp-weight">' + item[1] + '</span>';
+            comp.appendChild(li);
+        });
+        overlay.classList.add('open');
+        document.body.classList.add('modal-open');
+        document.getElementById('modal').scrollTop = 0;
+        closeBtn.focus();
+    }
+
+    function closeModal() {
+        overlay.classList.remove('open');
+        document.body.classList.remove('modal-open');
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+    });
+})();
+</script>
 </body>
 </html>
