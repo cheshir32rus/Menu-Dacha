@@ -4,37 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E6EDEB">
-<script>
-  window.__err = '';
-  window.onerror = function (m, s, l, c) { window.__err = String(m) + ' @' + l + ':' + c; };
-</script>
 <title>Дача · Трапеза</title>
-<link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="stop-marks.css?v=3">
-<link rel="stylesheet" href="winter.css?v=3">
-
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="stop-marks.css?v=4">
+<link rel="stylesheet" href="winter.css?v=4">
 </head>
 <body>
 <div id="app">
   <header class="topbar">
     <p class="brand">Д А Ч А</p>
     <h1>Трапеза</h1>
-    <p class="subtitle">меню-шпаргалка · зима</p>
+    <p class="subtitle">меню · зима</p>
   </header>
   <div class="ornament">❄ ❦ ❄</div>
-  <main id="view" aria-live="polite"></main>
+  <main id="view" aria-live="polite"><p class="footer-note">Загружаем меню…</p></main>
 </div>
-
-<nav class="tabbar" aria-label="Разделы">
-  <div class="tabbar-inner">
-    <a class="tab" data-tab="menu" href="#/menu"><span class="ico">❄</span><span>Меню</span></a>
-    <a class="tab" data-tab="ttk" href="#/ttk"><span class="ico">❦</span><span>Техкарты</span></a>
-    <a class="tab" data-tab="stop" href="#/stop"><span class="ico">×</span><span>Стоп-лист</span></a>
-  </div>
-</nav>
-
-<script src="app.js?v=3"></script>
-<script src="stop-marks.js?v=3"></script>
-
+<script src="guest.js?v=4"></script>
 </body>
 </html>
