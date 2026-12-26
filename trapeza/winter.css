@@ -1,0 +1,65 @@
+/* Зимнее оформление «Трапеза»: морозная палитра и снег */
+
+:root {
+  --paper: #E6EDEB;
+  --cream: #FDFCF7;
+  --ink: #1C2A27;
+  --terra: #8C2B26;
+  --ochre: #A8813A;
+  --sage: #3E5A49;
+  --line: rgba(62, 90, 73, .32);
+  --line-soft: rgba(28, 42, 39, .14);
+  --frost: #7C97A4;
+}
+
+body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(253, 252, 247, .95), rgba(253, 252, 247, 0) 60%),
+    radial-gradient(90% 60% at 110% 105%, rgba(124, 151, 164, .16), rgba(124, 151, 164, 0) 65%),
+    radial-gradient(80% 60% at -10% 15%, rgba(62, 90, 73, .10), rgba(62, 90, 73, 0) 70%),
+    repeating-linear-gradient(0deg, rgba(28, 42, 39, .028) 0 1px, rgba(28, 42, 39, 0) 1px 4px),
+    repeating-linear-gradient(90deg, rgba(28, 42, 39, .022) 0 1px, rgba(28, 42, 39, 0) 1px 5px);
+  background-attachment: fixed;
+}
+
+/* лёгкий снег за содержимым */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 90px 120px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 140px 60px, #fff 50%, transparent 51%);
+  background-size: 180px 260px, 220px 340px, 300px 420px;
+  animation: trapezaSnow 60s linear infinite;
+}
+#app { position: relative; z-index: 1; }
+@keyframes trapezaSnow {
+  from { background-position: 0 -260px, 0 -340px, 0 -420px; }
+  to { background-position: 0 900px, 0 1100px, 0 1300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+
+/* шапка и орнамент */
+.topbar .brand { color: var(--sage); }
+.topbar h1 { letter-spacing: .05em; text-shadow: 0 1px 0 #fff; }
+.topbar .subtitle { color: var(--frost); }
+.ornament { color: var(--frost); letter-spacing: .25em; }
+
+/* светлые элементы — в морозный тон */
+.chip { background: rgba(230, 237, 235, .75); }
+.badge { background: rgba(230, 237, 235, .75); }
+ol.steps li::before { background: rgba(230, 237, 235, .85); }
+.counter { background: rgba(253, 252, 247, .75); }
+.stop-item.is-stopped { background: rgba(230, 237, 235, .55); }
+.card.is-stopped { background: rgba(230, 237, 235, .55); }
+.tabbar {
+  background: linear-gradient(180deg, rgba(230, 237, 235, 0), rgba(230, 237, 235, .96) 34%);
+}
