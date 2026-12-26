@@ -1,0 +1,36 @@
+/* Стоп-лист в меню: отметка отсутствующих блюд */
+
+.card.is-stopped {
+  background: rgba(244, 232, 213, .55);
+  border-style: dashed;
+  box-shadow: none;
+}
+.card.is-stopped .dish-name,
+.card.is-stopped .desc,
+.card.is-stopped .weight { color: rgba(44, 31, 20, .45); }
+.card .stop-ribbon {
+  position: absolute;
+  top: 14px;
+  right: -6px;
+  z-index: 2;
+  padding: 5px 12px 5px 14px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(180deg, #A84429, #8E3320);
+  color: #FDF6E9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(44, 31, 20, .25);
+}
+
+.sheet.is-stopped h2 { color: rgba(44, 31, 20, .5); }
+.sheet .stop-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px dashed rgba(155, 58, 34, .55);
+  border-radius: 12px;
+  background: rgba(155, 58, 34, .07);
+  color: var(--terra);
+  font-size: 14px;
+}
